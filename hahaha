@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>QR Attendance System</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    margin:20px;
+}
+
+#reader{
+    width:400px;
+    margin:auto;
+}
+
+table{
+    margin:auto;
+    margin-top:20px;
+    border-collapse:collapse;
+    width:80%;
+}
+
+th,td{
+    border:1px solid black;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>QR Code Attendance System</h1>
+
+<div id="reader"></div>
+
+<h2>Attendance Records</h2>
+
+<table id="attendanceTable">
+<tr>
+    <th>Student ID</th>
+    <th>Date</th>
+    <th>Time In</th>
+</tr>
+</table>
+
+<script>
+
+const scannedStudents = new Set();
+
+function onScanSuccess(decodedText) {
+
+    if(scannedStudents.has(decodedText)){
+        alert("Already Timed In!");
+        return;
+    }
+
+    scannedStudents.add(decodedText);
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString();
+    const time = now.toLocaleTimeString();
+
+    const table = document.getElementById("attendanceTable");
+
+    const row = table.insertRow();
+
+    row.insertCell(0).innerHTML = decodedText;
+    row.insertCell(1).innerHTML = date;
+    row.insertCell(2).innerHTML = time;
+
+    console.log("Attendance Recorded");
+}
+
+const html5QrCode = new Html5QrcodeScanner(
+    "reader",
+    {
+        fps:10,
+        qrbox:250
+    }
+);
+
+html5QrCode.render(onScanSuccess);
+
+</script>
+
+</body>
+</html>
